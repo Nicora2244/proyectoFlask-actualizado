@@ -48,3 +48,7 @@ def delete_user(user_id):
     db.session.delete(user)
     db.session.commit()
     return jsonify({'message': 'User deleted successfully'})
+
+@user_controller.route('/health', methods=['GET'])
+def health_users():
+    return jsonify({"status": "ok", "service": "microUsers"}), 200
